@@ -29,7 +29,8 @@
     h1{font-size:clamp(34px,5.5vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}
     .sub{max-width:640px;color:#d0e5ec;font-size:16px;margin:0}
     .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-    .pill{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:99px;padding:7px 12px;font-size:12px;color:#eefaff;backdrop-filter:blur(4px)}
+    .pill{border:0;background:none;border-radius:0;padding:0;font-size:12px;color:#eefaff;cursor:default;pointer-events:none;user-select:none}
+    .hero-meta .pill:not(:last-child)::after{content:"·";margin-left:12px;color:#8fd7e2}
     .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
     .hero-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;text-decoration:none;font-size:13px;font-weight:800;background:#12a6d0;color:#fff;border:1px solid #12a6d0}
     .hero-btn.secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55)}
@@ -52,8 +53,10 @@
     .monogram{width:54px;height:54px;flex:none;border-radius:14px;background:var(--ice);display:grid;place-items:center;color:var(--blue);font-weight:900;font-size:19px}
     .profile h3{margin:0 0 3px;font-size:17px}
     .profile p{margin:0;color:var(--muted);font-size:13px}
-    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-    .tag{background:var(--ice);color:#14536d;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700}
+    .tags{display:flex;flex-direction:column;gap:5px;margin-top:13px}
+    .tag{color:var(--muted);padding:0;font-size:11px;font-weight:700;cursor:default;pointer-events:none;user-select:none}
+    .cert-meta{display:grid;gap:5px;margin-top:10px;font-size:12px;color:var(--muted)}
+    .cert-meta strong{color:var(--ink)}
     .country-list{display:grid;gap:12px}
     .country-row{display:grid;grid-template-columns:92px 1fr 28px;gap:10px;align-items:center;font-size:13px}
     .bar{height:8px;background:#edf3f5;border-radius:10px;overflow:hidden}
@@ -122,7 +125,14 @@
         <div class="card">
           <div class="profile">
             <div class="monogram">OW</div>
-            <div><h3>Scuba Diver</h3><p>SSI Open Water Diver</p><p style="margin-top:7px">Personal dive logbook and experience record.</p></div>
+            <div>
+              <h3>Mattia Alverdi</h3>
+              <p>SSI Open Water Diver</p>
+              <div class="cert-meta">
+                <span><strong>Certificate:</strong> 7117920PE4972126057O-IT</span>
+                <span><strong>SSI ID:</strong> 3261948</span>
+              </div>
+            </div>
           </div>
           <div class="tags"><span class="tag">Open Water Diver</span><span class="tag">Recreational diving</span><span class="tag">Training dives logged</span></div>
         </div>
